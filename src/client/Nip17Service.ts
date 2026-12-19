@@ -249,7 +249,7 @@ const make = Effect.gen(function* () {
         : yield* pool.getConnectedRelays()
 
       if (relaysToUse.length === 0) {
-        yield* Effect.fail(
+        return yield* Effect.fail(
           new ConnectionError({
             message: "No relays available for publishing. Connect to relays first or provide recipient relays.",
             url: "nip17",
