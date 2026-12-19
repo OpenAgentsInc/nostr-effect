@@ -71,7 +71,7 @@ const HEX64 = /^[0-9a-f]{64}$/
  * - `bad_signature` — id or Schnorr signature does not verify
  * - `wrong_signer` — overlay pubkey ≠ trusted relay identity
  */
-export class ChannelWindowError extends Schema.TaggedErrorClass<ChannelWindowError>()(
+export class ChannelWindowError extends Schema.TaggedError<ChannelWindowError>()(
   "ChannelWindowError",
   {
     reason: Schema.Literals([

@@ -1,7 +1,7 @@
 /**
  * Typed Error Classes
  *
- * All errors extend Schema.TaggedErrorClass for serialization support.
+ * All errors extend Schema.TaggedError for serialization support.
  */
 import { Schema } from "effect"
 
@@ -9,22 +9,22 @@ import { Schema } from "effect"
 // Validation Errors
 // =============================================================================
 
-export class InvalidEventId extends Schema.TaggedErrorClass<InvalidEventId>()(
+export class InvalidEventId extends Schema.TaggedError<InvalidEventId>()(
   "InvalidEventId",
   { message: Schema.String }
 ) {}
 
-export class InvalidSignature extends Schema.TaggedErrorClass<InvalidSignature>()(
+export class InvalidSignature extends Schema.TaggedError<InvalidSignature>()(
   "InvalidSignature",
   { message: Schema.String }
 ) {}
 
-export class InvalidEventFormat extends Schema.TaggedErrorClass<InvalidEventFormat>()(
+export class InvalidEventFormat extends Schema.TaggedError<InvalidEventFormat>()(
   "InvalidEventFormat",
   { message: Schema.String }
 ) {}
 
-export class EventValidationError extends Schema.TaggedErrorClass<EventValidationError>()(
+export class EventValidationError extends Schema.TaggedError<EventValidationError>()(
   "EventValidationError",
   { message: Schema.String }
 ) {}
@@ -33,7 +33,7 @@ export class EventValidationError extends Schema.TaggedErrorClass<EventValidatio
 // Crypto Errors
 // =============================================================================
 
-export class CryptoError extends Schema.TaggedErrorClass<CryptoError>()(
+export class CryptoError extends Schema.TaggedError<CryptoError>()(
   "CryptoError",
   {
     message: Schema.String,
@@ -50,12 +50,12 @@ export class CryptoError extends Schema.TaggedErrorClass<CryptoError>()(
   }
 ) {}
 
-export class InvalidPrivateKey extends Schema.TaggedErrorClass<InvalidPrivateKey>()(
+export class InvalidPrivateKey extends Schema.TaggedError<InvalidPrivateKey>()(
   "InvalidPrivateKey",
   { message: Schema.String }
 ) {}
 
-export class InvalidPublicKey extends Schema.TaggedErrorClass<InvalidPublicKey>()(
+export class InvalidPublicKey extends Schema.TaggedError<InvalidPublicKey>()(
   "InvalidPublicKey",
   { message: Schema.String }
 ) {}
@@ -64,7 +64,7 @@ export class InvalidPublicKey extends Schema.TaggedErrorClass<InvalidPublicKey>(
 // Observability Errors (NIP-AO)
 // =============================================================================
 
-export class ObservabilityError extends Schema.TaggedErrorClass<ObservabilityError>()(
+export class ObservabilityError extends Schema.TaggedError<ObservabilityError>()(
   "ObservabilityError",
   {
     message: Schema.String,
@@ -82,7 +82,7 @@ export class ObservabilityError extends Schema.TaggedErrorClass<ObservabilityErr
 // Agent Metrics Errors (NIP-AM)
 // =============================================================================
 
-export class AgentMetricsError extends Schema.TaggedErrorClass<AgentMetricsError>()(
+export class AgentMetricsError extends Schema.TaggedError<AgentMetricsError>()(
   "AgentMetricsError",
   {
     message: Schema.String,
@@ -94,12 +94,12 @@ export class AgentMetricsError extends Schema.TaggedErrorClass<AgentMetricsError
 // Encoding Errors
 // =============================================================================
 
-export class EncodingError extends Schema.TaggedErrorClass<EncodingError>()(
+export class EncodingError extends Schema.TaggedError<EncodingError>()(
   "EncodingError",
   { message: Schema.String }
 ) {}
 
-export class DecodingError extends Schema.TaggedErrorClass<DecodingError>()(
+export class DecodingError extends Schema.TaggedError<DecodingError>()(
   "DecodingError",
   { message: Schema.String }
 ) {}
@@ -108,7 +108,7 @@ export class DecodingError extends Schema.TaggedErrorClass<DecodingError>()(
 // Connection Errors
 // =============================================================================
 
-export class ConnectionError extends Schema.TaggedErrorClass<ConnectionError>()(
+export class ConnectionError extends Schema.TaggedError<ConnectionError>()(
   "ConnectionError",
   {
     message: Schema.String,
@@ -116,7 +116,7 @@ export class ConnectionError extends Schema.TaggedErrorClass<ConnectionError>()(
   }
 ) {}
 
-export class ConnectionClosed extends Schema.TaggedErrorClass<ConnectionClosed>()(
+export class ConnectionClosed extends Schema.TaggedError<ConnectionClosed>()(
   "ConnectionClosed",
   {
     message: Schema.String,
@@ -125,12 +125,12 @@ export class ConnectionClosed extends Schema.TaggedErrorClass<ConnectionClosed>(
   }
 ) {}
 
-export class MessageSendError extends Schema.TaggedErrorClass<MessageSendError>()(
+export class MessageSendError extends Schema.TaggedError<MessageSendError>()(
   "MessageSendError",
   { message: Schema.String }
 ) {}
 
-export class TimeoutError extends Schema.TaggedErrorClass<TimeoutError>()(
+export class TimeoutError extends Schema.TaggedError<TimeoutError>()(
   "TimeoutError",
   {
     message: Schema.String,
@@ -142,7 +142,7 @@ export class TimeoutError extends Schema.TaggedErrorClass<TimeoutError>()(
 // Relay Errors
 // =============================================================================
 
-export class RelayError extends Schema.TaggedErrorClass<RelayError>()(
+export class RelayError extends Schema.TaggedError<RelayError>()(
   "RelayError",
   {
     message: Schema.String,
@@ -150,7 +150,7 @@ export class RelayError extends Schema.TaggedErrorClass<RelayError>()(
   }
 ) {}
 
-export class RelayNotice extends Schema.TaggedErrorClass<RelayNotice>()(
+export class RelayNotice extends Schema.TaggedError<RelayNotice>()(
   "RelayNotice",
   {
     message: Schema.String,
@@ -158,7 +158,7 @@ export class RelayNotice extends Schema.TaggedErrorClass<RelayNotice>()(
   }
 ) {}
 
-export class SubscriptionError extends Schema.TaggedErrorClass<SubscriptionError>()(
+export class SubscriptionError extends Schema.TaggedError<SubscriptionError>()(
   "SubscriptionError",
   {
     message: Schema.String,
@@ -166,7 +166,7 @@ export class SubscriptionError extends Schema.TaggedErrorClass<SubscriptionError
   }
 ) {}
 
-export class SubscriptionClosed extends Schema.TaggedErrorClass<SubscriptionClosed>()(
+export class SubscriptionClosed extends Schema.TaggedError<SubscriptionClosed>()(
   "SubscriptionClosed",
   {
     subscriptionId: Schema.String,
@@ -178,7 +178,7 @@ export class SubscriptionClosed extends Schema.TaggedErrorClass<SubscriptionClos
 // Storage Errors (Relay)
 // =============================================================================
 
-export class StorageError extends Schema.TaggedErrorClass<StorageError>()(
+export class StorageError extends Schema.TaggedError<StorageError>()(
   "StorageError",
   {
     message: Schema.String,
@@ -186,14 +186,14 @@ export class StorageError extends Schema.TaggedErrorClass<StorageError>()(
   }
 ) {}
 
-export class DuplicateEvent extends Schema.TaggedErrorClass<DuplicateEvent>()(
+export class DuplicateEvent extends Schema.TaggedError<DuplicateEvent>()(
   "DuplicateEvent",
   {
     eventId: Schema.String,
   }
 ) {}
 
-export class MessageParseError extends Schema.TaggedErrorClass<MessageParseError>()(
+export class MessageParseError extends Schema.TaggedError<MessageParseError>()(
   "MessageParseError",
   {
     message: Schema.String,

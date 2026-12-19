@@ -104,17 +104,17 @@ interface PendingRequest {
 // Errors
 // =============================================================================
 
-export class Nip46Error extends Schema.TaggedErrorClass<Nip46Error>()(
+export class Nip46Error extends Schema.TaggedError<Nip46Error>()(
   "Nip46Error",
   { message: Schema.String }
 ) {}
 
-export class Nip46ParseError extends Schema.TaggedErrorClass<Nip46ParseError>()(
+export class Nip46ParseError extends Schema.TaggedError<Nip46ParseError>()(
   "Nip46ParseError",
   { message: Schema.String, input: Schema.String }
 ) {}
 
-export class Nip46MethodError extends Schema.TaggedErrorClass<Nip46MethodError>()(
+export class Nip46MethodError extends Schema.TaggedError<Nip46MethodError>()(
   "Nip46MethodError",
   { message: Schema.String, method: Schema.String }
 ) {}

@@ -63,7 +63,7 @@ const HEX64 = /^[0-9a-f]{64}$/
  * - `relay_mismatch`: event.pubkey is not the expected relay identity
  * - `bad_signature`: NIP-01 id/sig verification failed
  */
-export class DmVisibilityError extends Schema.TaggedErrorClass<DmVisibilityError>()(
+export class DmVisibilityError extends Schema.TaggedError<DmVisibilityError>()(
   "DmVisibilityError",
   {
     reason: Schema.Literals([

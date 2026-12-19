@@ -96,7 +96,7 @@ const HEX64 = /^[0-9a-f]{64}$/
  * - `wrong_signer`: event not signed by the expected relay identity
  * - `unprotected`: missing NIP-70 `-` tag
  */
-export class NipIaError extends Schema.TaggedErrorClass<NipIaError>()(
+export class NipIaError extends Schema.TaggedError<NipIaError>()(
   "NipIaError",
   {
     reason: Schema.Literals([

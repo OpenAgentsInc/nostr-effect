@@ -70,7 +70,7 @@ const utf8Encoder = new TextEncoder()
  * - `unsatisfied_condition`: a non-time clause (currently `kind=`) was not
  *   satisfied by the event.
  */
-export class Nip0aError extends Schema.TaggedErrorClass<Nip0aError>()(
+export class Nip0aError extends Schema.TaggedError<Nip0aError>()(
   "Nip0aError",
   {
     reason: Schema.Literals([
