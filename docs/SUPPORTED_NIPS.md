@@ -56,7 +56,7 @@ Keep this file up to date whenever adding or removing support.
 | 46 | Nostr Connect | `~/code/nips/46.md` | `src/client/Nip46Service.ts` | `src/client/Nip46Service.test.ts` |
 | 47 | Nostr Wallet Connect | `~/code/nips/47.md` | `src/core/Nip47.ts` (NIP-44 default, hold invoices), `src/wrappers/nip47.ts` | `src/core/Nip47.test.ts` |
 | 48 | Proxy tags | `~/code/nips/48.md` | `src/wrappers/nip48.ts` | `src/wrappers/nip48.test.ts` |
-| 49 | Encrypted private keys | `~/code/nips/49.md` | `src/wrappers/nip49.ts` | `src/core/Nip49.test.ts` |
+| 49 | Encrypted private keys | `~/code/nips/49.md` | `src/core/Nip49.ts` (sync and async encrypt/decrypt; decrypt caps `log_n` at 22 and checks the 91-byte payload and key-security byte), `src/wrappers/nip49.ts` | `src/core/Nip49.test.ts` (spec vector, NFKC, tamper, wrong password, hostile `log_n`) |
 | 50 | Search capability | `~/code/nips/50.md` | `src/client/Nip50Service.ts`, `src/relay/core/FilterMatcher.ts` (extensions + `rankSearchResults`) | `src/client/Nip50Service.test.ts`, `src/parity-100.test.ts` |
 | 51 | Lists | `~/code/nips/51.md` | `src/client/Nip51Service.ts` | `src/client/Nip51Service.test.ts` |
 | 52 | Calendar events | `~/code/nips/52.md` | `src/client/Nip52Service.ts` | `src/client/Nip52Service.test.ts` |

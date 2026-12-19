@@ -16,4 +16,11 @@
  */
 
 // Re-export all from core implementation
-export { encrypt, decrypt, type KeySecurityByte } from "../core/Nip49.js"
+export {
+  encrypt,
+  decrypt,
+  encryptAsync,
+  decryptAsync,
+  MAX_LOG_N,
+  type KeySecurityByte,
+} from "../core/Nip49.js"
