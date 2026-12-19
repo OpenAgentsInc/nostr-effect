@@ -25,6 +25,36 @@ export interface ConnectionContext {
   readonly authPubkey?: PublicKey
   /** NIP-42: Challenge string sent to client */
   readonly challenge?: string
+  /**
+   * Trifold mode: unix seconds at which the access token behind `authPubkey`
+   * expires. Once passed the connection is no longer authenticated.
+   */
+  readonly authExpiresAt?: number
+  /** Trifold mode: the IdP subject the pubkey is bound to. */
+  readonly authSub?: string
+  /** Trifold mode: the OAuth client the token was issued to. */
+  readonly authClientId?: string
+}
+
+/** Details recorded with a successful AUTH. */
+export interface AuthGrant {
+  readonly pubkey: PublicKey
+  readonly expiresAt?: number
+  readonly sub?: string
+  readonly clientId?: string
+}
+
+/**
+ * The pubkey a connection is authenticated as right now, or undefined when it
+ * never authenticated or its token has expired.
+ */
+export const activeAuthPubkey = (
+  ctx: ConnectionContext | undefined,
+  nowSeconds: number = Date.now() / 1000
+): PublicKey | undefined => {
+  if (ctx?.authPubkey === undefined) return undefined
+  if (ctx.authExpiresAt !== undefined && nowSeconds >= ctx.authExpiresAt) return undefined
+  return ctx.authPubkey
 }
 
 /**
@@ -76,7 +106,18 @@ export interface ConnectionManager {
   setAuthPubkey(connectionId: string, pubkey: PublicKey): Effect.Effect<void>
 
   /**
-   * Check if a connection is authenticated
+   * Record a successful AUTH: pubkey, optional token expiry and identity, and
+   * consume the challenge so the same AUTH event cannot be used again.
+   */
+  setAuth(connectionId: string, grant: AuthGrant): Effect.Effect<void>
+
+  /**
+   * Forget a connection's authentication (for example after its token expired).
+   */
+  clearAuth(connectionId: string): Effect.Effect<void>
+
+  /**
+   * Check if a connection is authenticated (false once its token has expired)
    */
   isAuthenticated(connectionId: string): Effect.Effect<boolean>
 
@@ -160,12 +201,41 @@ const makeConnectionManager = (
       return updated
     }),
 
+  setAuth: (connectionId, grant) =>
+    Ref.update(connectionsRef, (conns) => {
+      const existing = conns.get(connectionId)
+      if (!existing) return conns
+      const { challenge: _consumed, ...rest } = existing
+      const updated = new Map(conns)
+      updated.set(connectionId, {
+        ...rest,
+        authPubkey: grant.pubkey,
+        ...(grant.expiresAt !== undefined ? { authExpiresAt: grant.expiresAt } : {}),
+        ...(grant.sub !== undefined ? { authSub: grant.sub } : {}),
+        ...(grant.clientId !== undefined ? { authClientId: grant.clientId } : {}),
+      })
+      return updated
+    }),
+
+  clearAuth: (connectionId) =>
+    Ref.update(connectionsRef, (conns) => {
+      const existing = conns.get(connectionId)
+      if (!existing) return conns
+      const {
+        authPubkey: _pk,
+        authExpiresAt: _exp,
+        authSub: _sub,
+        authClientId: _client,
+        ...rest
+      } = existing
+      const updated = new Map(conns)
+      updated.set(connectionId, rest)
+      return updated
+    }),
+
   isAuthenticated: (connectionId) =>
     Ref.get(connectionsRef).pipe(
-      Effect.map((conns) => {
-        const ctx = conns.get(connectionId)
-        return ctx?.authPubkey !== undefined
-      })
+      Effect.map((conns) => activeAuthPubkey(conns.get(connectionId)) !== undefined)
     ),
 
   getAll: () =>

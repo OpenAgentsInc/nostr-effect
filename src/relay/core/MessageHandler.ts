@@ -520,13 +520,25 @@ const make = (nipRegistry?: NipRegistry, authService?: AuthService) =>
       }
 
       const result = yield* authService.handleAuth(connectionId, authEvent)
-      return {
-        responses: [okMessage(authEvent.id, result.success, result.message)],
-        broadcasts: [],
-      }
+      const responses: RelayMessage[] = [okMessage(authEvent.id, result.success, result.message)]
+      // Trifold mode consumes the challenge on every attempt; hand the client a new one to retry with.
+      if (result.challenge !== undefined) responses.push(authService.buildAuthMessage(result.challenge))
+      return { responses, broadcasts: [] }
     })
 
-  const handleMessage: MessageHandler["handleMessage"] = (connectionId, message) => {
+  const handleMessage: MessageHandler["handleMessage"] = (connectionId, message) =>
+    Effect.gen(function* () {
+      // Trifold mode: a connection whose token has expired is re-challenged before it is served, so it can AUTH again.
+      const fresh =
+        authService !== undefined && message[0] !== "AUTH"
+          ? yield* authService.reauthChallenge(connectionId)
+          : undefined
+      const result = yield* dispatchMessage(connectionId, message)
+      if (fresh === undefined || authService === undefined) return result
+      return { ...result, responses: [authService.buildAuthMessage(fresh), ...result.responses] }
+    })
+
+  const dispatchMessage: MessageHandler["handleMessage"] = (connectionId, message) => {
     const [type] = message
 
     switch (type) {

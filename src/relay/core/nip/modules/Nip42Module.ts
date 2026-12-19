@@ -10,11 +10,30 @@ import { type Policy, Shadow } from "../../policy/Policy.js"
 import type { NostrEvent, PublicKey } from "../../../../core/Schema.js"
 import { AUTH_EVENT_KIND } from "../../../../core/Schema.js"
 import { EventService } from "../../../../services/EventService.js"
+import type { TrifoldTokenVerifier } from "../../../../services/TrifoldTokenVerifier.js"
 import type { CryptoError, InvalidPublicKey } from "../../../../core/Errors.js"
 
 // =============================================================================
 // Configuration
 // =============================================================================
+
+/**
+ * Trifold mode: AUTH is accepted only when the signed kind 22242 event also
+ * carries a `token` tag holding a Trifold access token that verifies, and the
+ * token's `nostr_pubkey` equals the event's pubkey. Neither proof is enough on
+ * its own. Off unless this is set.
+ */
+export interface TrifoldNip42Config {
+  /** Verifies the access token (issuer, audience, expiry, signature via JWKS). */
+  readonly verifier: TrifoldTokenVerifier
+  /** Scopes the token must carry. Default `["nostr:relay"]`. */
+  readonly requiredScopes?: readonly string[]
+  /** Maximum age of the AUTH event's created_at, in seconds. Default 60. */
+  readonly maxAuthAgeSeconds?: number
+}
+
+export const DEFAULT_TRIFOLD_SCOPES: readonly string[] = ["nostr:relay"]
+export const DEFAULT_TRIFOLD_MAX_AUTH_AGE = 60
 
 export interface Nip42Config {
   /**
@@ -31,6 +50,8 @@ export interface Nip42Config {
    * If true, unauthenticated clients will receive auth-required errors
    */
   readonly authRequired?: boolean
+  /** Bind AUTH to a Trifold login. See {@link TrifoldNip42Config}. */
+  readonly trifold?: TrifoldNip42Config
 }
 
 interface InternalConfig {

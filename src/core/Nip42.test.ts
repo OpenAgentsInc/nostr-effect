@@ -2,7 +2,7 @@
  * NIP-42: Client Authentication Tests
  */
 import { describe, test, expect } from "vite-plus/test"
-import { makeAuthEvent, CLIENT_AUTH_KIND } from "./Nip42.js"
+import { makeAuthEvent, CLIENT_AUTH_KIND, TOKEN_TAG_NAME } from "./Nip42.js"
 
 describe("NIP-42: Client Authentication", () => {
   describe("makeAuthEvent", () => {
@@ -15,6 +15,16 @@ describe("NIP-42: Client Authentication", () => {
       expect(auth.tags).toHaveLength(2)
       expect(auth.tags[0]).toEqual(["relay", relayUrl])
       expect(auth.tags[1]).toEqual(["challenge", challenge])
+    })
+
+    test("adds a token tag only when a token is given", () => {
+      expect(makeAuthEvent("wss://test.relay", "c").tags.some((t) => t[0] === TOKEN_TAG_NAME)).toBe(false)
+      const withToken = makeAuthEvent("wss://test.relay", "c", { token: "a.b.c" })
+      expect(withToken.tags).toEqual([
+        ["relay", "wss://test.relay"],
+        ["challenge", "c"],
+        ["token", "a.b.c"],
+      ])
     })
 
     test("should use correct kind", () => {

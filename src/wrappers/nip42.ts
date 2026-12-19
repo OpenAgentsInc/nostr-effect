@@ -16,6 +16,7 @@
 // Re-export all from core implementation
 export {
   CLIENT_AUTH_KIND,
+  TOKEN_TAG_NAME,
   makeAuthEvent,
   type EventTemplate,
 } from "../core/Nip42.js"
