@@ -96,7 +96,7 @@ export const ZERO_AUX_RAND = new Uint8Array(32)
  * - `payload_too_large`: git object payload exceeded 100 MiB.
  * - `invalid_key`: secret/public key material could not be used for signing.
  */
-export class NipGsError extends Schema.TaggedErrorClass<NipGsError>()(
+export class NipGsError extends Schema.TaggedError<NipGsError>()(
   "NipGsError",
   {
     reason: Schema.Literals([

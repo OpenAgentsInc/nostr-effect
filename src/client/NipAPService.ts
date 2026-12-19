@@ -51,17 +51,17 @@ const PERSONA_ALT = "agent persona definition"
 // Tagged Errors
 // =============================================================================
 
-export class InvalidPersonaSlug extends Schema.TaggedErrorClass<InvalidPersonaSlug>()(
+export class InvalidPersonaSlug extends Schema.TaggedError<InvalidPersonaSlug>()(
   "InvalidPersonaSlug",
   { message: Schema.String }
 ) {}
 
-export class InvalidPersonaContent extends Schema.TaggedErrorClass<InvalidPersonaContent>()(
+export class InvalidPersonaContent extends Schema.TaggedError<InvalidPersonaContent>()(
   "InvalidPersonaContent",
   { message: Schema.String }
 ) {}
 
-export class PersonaContentTooLarge extends Schema.TaggedErrorClass<PersonaContentTooLarge>()(
+export class PersonaContentTooLarge extends Schema.TaggedError<PersonaContentTooLarge>()(
   "PersonaContentTooLarge",
   { message: Schema.String }
 ) {}
